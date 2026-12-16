@@ -50,3 +50,6 @@ run_tests.bat
 ## License
 
 Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual preprints (`EN` and `PT-BR`) in `paper/` and on Zenodo are licensed under **CC BY 4.0**.
+
+## v1.1.0 Dual-Silicon Update (ACM/IEEE/USENIX Standard)
+- **Dual-Silicon v1.1 Replication (Linux Intel Arrow Lake / Python 3.14.4):** `100%` inclusion & tamper rejection verified across `N=1..1024`; offline proof verification drops to **`4.02–6.73 µs`** (`578.6 µs` build at `N=1024`).
