@@ -1,0 +1,25 @@
+{
+  "title": "merkle-btc-prior-art: RFC 6962 Domain-Separated SHA-256 Merkle Prior-Art Anchoring on Bitcoin (ZND-19)",
+  "description": "Zero-dependency Python reference implementation accompanying ZND-19 ('Cryptographic Prior-Art Anchoring via Domain-Separated SHA-256 Merkle Trees on Bitcoin'). Implements RFC 6962 0x00/0x01 domain-separated SHA-256 Merkle trees, logarithmic inclusion-proof generation and offline verification (<30 us), 153 vB P2WPKH OP_RETURN cost amortization across N=1..1024 works (91.67% savings at N=12; 99.90% at N=1024), 100% single-bit tamper rejection, and second-preimage forgery defense.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
+    }
+  ],
+  "keywords": [
+    "prior-art anchoring",
+    "Merkle tree",
+    "SHA-256",
+    "RFC 6962",
+    "Bitcoin OP_RETURN",
+    "OpenTimestamps",
+    "cryptographic timestamping",
+    "domain separation"
+  ],
+  "language": "eng"
+}
