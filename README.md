@@ -6,12 +6,12 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8291--4263-A6CE39.svg)](https://orcid.org/0009-0009-8291-4263)
 [![Bitcoin Prior Art](https://img.shields.io/badge/Bitcoin%20Block-%23980431-F7931A.svg)](proof/registrarobra/README.md)
 
-**Reproducible artifact for ZND-19:** *"Cryptographic Prior-Art Anchoring via Domain-Separated SHA-256 Merkle Trees on Bitcoin"* (R. Morbeck, Merun Labs, Brasília, DF, Brazil).
+**Reproducible artifact (`v1.2.0`) for ZND-19:** *"Zero-Disclosure Cryptographic Timestamp Anchoring via RFC 9162 SHA-256 Merkle Trees on Bitcoin"* (R. Morbeck, Merun Labs, Brasília, DF, Brazil).
 
 ## Overview
 
-A zero-dependency Python (`hashlib` standard library only) reference engine demonstrating scalable, zero-disclosure prior-art anchoring via Bitcoin `OP_RETURN`:
-1. **RFC 6962 Domain Separation:** prefixes leaves with `0x00` and internal nodes with `0x01`, blocking leaf-vs-internal second-preimage forgery (`PASS`, verified root `ffed4f64fad542cf...`).
+A zero-dependency Python (`hashlib` standard library only) reference engine demonstrating scalable, zero-disclosure cryptographic timestamp anchoring via Bitcoin `OP_RETURN`:
+1. **RFC 9162 §2.1 Domain Separation & CVE-2012-2459 Immunity:** prefixes leaves with `0x00` and internal nodes with `0x01`, and splits recursively at the largest power of two $k < n$ without odd-leaf duplication (`root([a,b,c]) != root([a,b,c,c])` and leaf-vs-internal second-preimage defense `PASS`, root `ffed4f64fad542cf...`).
 2. **Hyperbolic On-Chain Amortization (`153 vB` P2WPKH TX model):** reduces on-chain footprint from `153.00 vB/work` (`N=1`) to `12.75 vB/work` (`N=12`, `91.67%` savings), `6.12 vB/work` (`N=25`, `96.00%`), `3.06 vB/work` (`N=50`, `98.00%`), and `0.15 vB/work` (`N=1024`, `99.90%`).
 3. **Offline Verification & Tamper Rejection:** `128–320 B` inclusion proofs verify in `13–30 us` with `100%` pass rate and `100%` single-bit tamper rejection across all batch sizes.
 
@@ -51,5 +51,6 @@ run_tests.bat
 
 Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual preprints (`EN` and `PT-BR`) in `paper/` and on Zenodo are licensed under **CC BY 4.0**.
 
-## v1.2.0 Dual-Silicon Update (ACM/IEEE/USENIX Standard)
-- **Dual-Silicon v1.1 Replication (Linux Intel Arrow Lake / Python 3.14.4):** `100%` inclusion & tamper rejection verified across `N=1..1024`; offline proof verification drops to **`4.02–6.73 µs`** (`578.6 µs` build at `N=1024`).
+## v1.2.0 Update
+- **RFC 9162 §2.1 Upgrade:** Replaces odd-leaf duplication with exact RFC 9162 `MTH(D[0:n])` and `PATH(m, D[0:n])` plus pure per-leaf `verify_proof` timing.
+- **Bare-Metal Linux v1.2 (`Intel Arrow Lake / Python 3.14.4`, [`results/linux_arrow_lake_v12.txt`](results/linux_arrow_lake_v12.txt)):** `SECURITY_CHECKS: PASS` (`0x00`/`0x01` domain sep + `CVE-2012-2459` immune `root3 != root4`); `100%` inclusion & tamper rejection across `N=1..1024`; build `0.6–729.9 µs` and strictly monotonic pure `verify_proof` latency **`0.48–3.69 µs`** (`0.48, 1.48, 1.87, 2.11, 2.83, 3.69 µs` for `N=1, 12, 25, 50, 256, 1024`).
