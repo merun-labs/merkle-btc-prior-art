@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this artifact or methodology, please cite it as below."
 title: "merkle-btc-prior-art: RFC 6962 Domain-Separated SHA-256 Merkle Prior-Art Anchoring on Bitcoin (ZND-19)"
-version: "1.2.0"
-date-released: "2026-12-17"
+version: "1.3.0"
+date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/merun-labs/merkle-btc-prior-art"
 doi: "10.5281/zenodo.25305943"
